@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KitSat · Tutoriales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="kitsat.css">
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:30px 22px 80px}
+h1{font:700 clamp(38px,6vw,64px)/1 var(--f-d);margin:0 0 8px}
+.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;position:sticky;top:70px;z-index:5;padding:10px 0;background:var(--paper)}
+.chip{border:3px solid var(--ink);background:#fff;border-radius:6px;padding:7px 13px;min-height:42px;font:700 14px var(--f-d);letter-spacing:.03em;text-transform:uppercase;box-shadow:2px 2px 0 var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none;transform:translate(2px,2px)}
+.sec{margin-bottom:40px}
+.sec h2{display:flex;align-items:center;gap:12px;font:700 28px var(--f-d);margin:0 0 14px}
+.sec h2 b{display:grid;place-items:center;min-width:44px;height:44px;padding:0 6px;background:var(--sc);color:#fff;border:3px solid var(--ink);border-radius:6px;box-shadow:var(--sh-s);font-size:22px}
+.sec h2 b.dk{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.vid{display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:8px;box-shadow:var(--sh);overflow:hidden;text-align:left;padding:0;transition:transform .1s,box-shadow .1s}
+.vid:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.vid:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.thumb{position:relative;aspect-ratio:16/9;background:repeating-linear-gradient(135deg,var(--sc) 0 14px,color-mix(in srgb,var(--sc) 82%,#000) 14px 28px);border-bottom:3px solid var(--ink);display:grid;place-items:center}
+.thumb .n{position:absolute;left:10px;top:8px;font:700 38px/1 var(--f-d);color:#fff;text-shadow:3px 3px 0 var(--ink)}
+.thumb.dk .n{color:var(--ink);text-shadow:none}
+.play{width:58px;height:58px;border:3px solid var(--ink);border-radius:8px;background:#fff;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.play svg{width:24px;height:24px;margin-left:3px}
+.soon{position:absolute;right:8px;bottom:8px;background:var(--ink);color:#fff;font:700 11px var(--f-d);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+.meta{padding:12px 14px 14px}.meta b{display:block;font:700 18px/1.15 var(--f-d)}.meta span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+dialog{border:4px solid var(--ink);border-radius:10px;padding:0;width:min(860px,94vw);box-shadow:10px 10px 0 var(--ink);background:var(--paper-2)}
+dialog::backdrop{background:rgba(10,10,18,.7)}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--ink);color:#fff}
+dialog header b{font:700 20px var(--f-d)}
+dialog .body{padding:16px}
+dialog .player{aspect-ratio:16/9;background:#000;border:3px solid var(--ink);border-radius:6px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+dialog .player iframe,dialog .player video{width:100%;height:100%;border:0}
+dialog .player p{max-width:420px;padding:20px;font-size:18px}
+dialog .tip{margin-top:14px;font-size:15px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html" aria-label="Inicio de KitSat"><img src="logo.png" alt="KitSat, satélites educativos"></a>
+  <span class="sp"></span>
+  <nav><a href="tutoriales.html" aria-current="page">Tutoriales</a><a href="entorno.html">Entorno de programación</a></nav>
+</header>
+<main class="wrap">
+  <h1>¿Te atoraste? Mira el video.</h1>
+  <p class="lead">Hay un video por cada paso del manual de armado. Busca el número de tu paso, el mismo que viene junto a su código QR.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por sección"></div>
+  <div id="list"></div>
+</main>
+<dialog id="dlg" aria-label="Video del tutorial">
+  <header><b id="dT"></b><button class="btn sm" id="dX" type="button" style="box-shadow:none">Cerrar ✕</button></header>
+  <div class="body"><div class="player" id="dP"></div><p class="tip" id="dTip"></p></div>
+</dialog>
+<script>
+/* Aquí se pegan las ligas de los videos. Escribe el número del paso y su liga (YouTube, Vimeo o un .mp4).
+   Ejemplo: 1:"https://www.youtube.com/embed/XXXXXXXX", 2:"videos/paso-02.mp4" */
+const VIDEOS={};
+const SECCIONES=[{"n": 1, "name": "Estructura", "c": "#1C1C2A", "steps": [{"n": 1, "t": "Pon la base", "p": "Base de aluminio ×1"}, {"n": 2, "t": "Enrosca las varillas", "p": "Varillas roscadas M3 de 82 mm ×4"}, {"n": 3, "t": "Baja la bandeja de la batería", "p": "Bandeja de la batería ×1"}, {"n": 4, "t": "Atornilla la bandeja", "p": "Tornillos M2×5 autorroscantes ×2"}]}, {"n": 2, "name": "Energía", "c": "#4A4A66", "steps": [{"n": 5, "t": "Acuesta la batería", "p": "Batería LiPo 502540, 3.7 V ×1"}, {"n": 6, "t": "Pon los primeros separadores", "p": "Separadores de 8 mm ×4"}]}, {"n": 3, "name": "Módulo de misión", "c": "#E11D48", "steps": [{"n": 7, "t": "Monta el módulo de misión", "p": "Módulo de misión (rojo) ×1"}, {"n": 8, "t": "Separadores sobre el módulo", "p": "Separadores de 12 mm ×4"}]}, {"n": 4, "name": "Intercambiable 1: luz", "c": "#7C3AED", "steps": [{"n": 9, "t": "Monta el módulo de luz", "p": "Módulo intercambiable 1 (morado) ×1"}, {"n": 10, "t": "Coloca el soporte de luz", "p": "Soporte de luz ×1"}, {"n": 11, "t": "Inserta la guía de luz", "p": "Guía de luz de acrílico ×1"}, {"n": 12, "t": "Fija el soporte con tornillos", "p": "Tornillos M2×8 ×2 y tuercas M2 ×2"}, {"n": 13, "t": "Separadores sobre el módulo de luz", "p": "Separadores de 12 mm ×4"}]}, {"n": 5, "name": "Intercambiable 2: CO₂", "c": "#FACC15", "steps": [{"n": 14, "t": "Monta el módulo de CO₂", "p": "Módulo intercambiable 2 (amarillo) ×1"}, {"n": 15, "t": "Coloca las ventilas", "p": "Ventilas de CO₂ ×2"}, {"n": 16, "t": "Fija las ventilas", "p": "Tornillos M2×8 ×4 y tuercas M2 ×4"}, {"n": 17, "t": "Separadores sobre el módulo de CO₂", "p": "Separadores de 14 mm ×4"}]}, {"n": 6, "name": "Computadora de vuelo", "c": "#2563EB", "steps": [{"n": 18, "t": "Inserta la tarjeta microSD", "p": "Computadora de vuelo (azul) ×1 y tarjeta microSD ×1"}, {"n": 19, "t": "Monta la computadora de vuelo", "p": "Computadora de vuelo (la del paso 18) ×1"}, {"n": 20, "t": "Separadores sobre la computadora", "p": "Separadores de 20 mm ×4"}]}, {"n": 7, "name": "Paracaídas", "c": "#4A4A66", "steps": [{"n": 21, "t": "Baja el contenedor", "p": "Contenedor del paracaídas ×1"}, {"n": 22, "t": "Aprieta las tuercas M3", "p": "Tuercas M3 ×4"}, {"n": 23, "t": "Pon el resorte del expulsor", "p": "Resorte del expulsor ×1"}, {"n": 24, "t": "Coloca el plato del expulsor", "p": "Plato del expulsor ×1"}, {"n": 25, "t": "Pliega y guarda el paracaídas", "p": "Paracaídas plegado ×1"}]}, {"n": 8, "name": "Cables", "c": "#1C1C2A", "steps": [{"n": 26, "t": "Conecta el cable de misión", "p": "Cable de misión de 8 hilos ×1"}, {"n": 27, "t": "Conecta el cable de la batería", "p": "Cable de la batería ×1"}]}, {"n": 9, "name": "Tapa y compuerta", "c": "#4A4A66", "steps": [{"n": 28, "t": "Prepara la tapa", "p": "Tapa de la lata ×1"}, {"n": 29, "t": "Monta la compuerta", "p": "Compuerta ×1"}, {"n": 30, "t": "Coloca el resorte de la bisagra", "p": "Resorte de la bisagra ×1"}]}, {"n": 10, "name": "Servo", "c": "#1C1C2A", "steps": [{"n": 31, "t": "Coloca el servo", "p": "Servo ×1"}, {"n": 32, "t": "Atornilla el servo", "p": "Tornillos M2×6 autorroscantes ×2"}, {"n": 33, "t": "Pon el brazo del servo", "p": "Brazo del servo ×1"}, {"n": 34, "t": "Conecta el servo y cierra la tapa", "p": "Cable del servo ×1"}]}, {"n": 11, "name": "Antena y tubo", "c": "#4A4A66", "steps": [{"n": 35, "t": "Conecta y atornilla la antena", "p": "Antena ×1 y cable de antena ×1"}, {"n": 36, "t": "Desliza el tubo transparente", "p": "Tubo transparente ×1"}]}];
+const $=s=>document.querySelector(s);
+let filtro=0;
+function chips(){$('#chips').innerHTML=['Todos'].concat(SECCIONES.map(s=>s.n+'. '+s.name)).map((t,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===filtro}">${t}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filtro=+b.dataset.i;chips();lista();});}
+const dark=c=>c==='#FACC15';
+function lista(){$('#list').innerHTML=SECCIONES.filter(s=>!filtro||s.n===filtro).map(s=>`<section class="sec" style="--sc:${s.c}"><h2><b class="${dark(s.c)?'dk':''}">${s.n}</b>${s.name}</h2><div class="cards">${s.steps.map(p=>`<button class="vid" type="button" data-n="${p.n}"><div class="thumb ${dark(s.c)?'dk':''}"><span class="n">${String(p.n).padStart(2,'0')}</span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#1C1C2A"/></svg></span>${VIDEOS[p.n]?'':'<span class="soon">Video pronto</span>'}</div><div class="meta"><b>Paso ${p.n}: ${p.t}</b><span>${p.p}</span></div></button>`).join('')}</div></section>`).join('');
+  document.querySelectorAll('.vid').forEach(b=>b.onclick=()=>abrir(+b.dataset.n));}
+function abrir(n){const p=SECCIONES.flatMap(s=>s.steps).find(x=>x.n===n),u=VIDEOS[n],P=$('#dP');
+  $('#dT').textContent='Paso '+n+': '+p.t;$('#dTip').textContent='Pieza: '+p.p;
+  P.innerHTML=!u?'<p><b>Este video llega pronto.</b><br>Mientras tanto, sigue el dibujo del paso '+n+' en tu manual.</p>':/\.mp4(\?|$)/.test(u)?'<video controls src="'+u+'"></video>':'<iframe src="'+u+'" allow="fullscreen; picture-in-picture" title="Paso '+n+'"></iframe>';
+  $('#dlg').showModal();}
+$('#dX').onclick=()=>{$('#dlg').close();$('#dP').innerHTML='';};
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg')){$('#dlg').close();$('#dP').innerHTML='';}});
+chips();lista();
+</script>
+</body>
+</html>
