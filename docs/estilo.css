@@ -150,29 +150,33 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .flecha.ant { left: max(12px, env(safe-area-inset-left)); }
 .flecha.sig { right: max(64px, env(safe-area-inset-right)); }
 
-/* ---------- Pestañas de sección ---------- */
+/* ---------- Pestañas de sección ----------
+   Salen del borde derecho del libro, a la misma altura que las pestañas impresas
+   en el PDF (empiezan a 1.2 in del borde de arriba y se repiten cada .63 in, en una
+   hoja de 8.5 in de alto), así que se leen como la continuación de esas pestañas. */
 
 .pestanas {
   position: absolute;
-  right: 0;
-  top: 50%;
-  translate: 0 -50%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end; /* cada pestaña crece hacia la izquierda sin mover a las demás */
-  gap: 6px;
+  left: 100%;
+  top: 0;
+  width: 0;
+  height: 100%;
   z-index: 15;
+  pointer-events: none;
 }
 .pestana {
   --abre: cubic-bezier(.22, 1, .36, 1);
+  position: absolute;
+  left: -2px;
+  top: calc(var(--alto, 745px) * (1.2 + (var(--n) - 1) * .63) / 8.5);
+  height: calc(var(--alto, 745px) * .56 / 8.5);
+  width: 38px;
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 34px;
-  width: 46px;
-  padding: 0 12px;
+  padding: 0 0 0 12px;
   border: 0;
-  border-radius: 10px 0 0 10px;
+  border-radius: 0 10px 10px 0;
   background: var(--c);
   color: #fff;
   font-weight: 800;
@@ -180,23 +184,24 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   cursor: pointer;
   overflow: hidden;
   white-space: nowrap;
-  box-shadow: -3px 3px 10px rgba(22, 40, 92, .18);
+  pointer-events: auto;
+  box-shadow: 3px 3px 10px rgba(22, 40, 92, .18);
   /* al cerrar: primero se va el texto y luego, con calma, la pestaña */
   transition: width .55s var(--abre) .12s, box-shadow .5s ease, transform .5s var(--abre);
 }
 .pestana span {
   opacity: 0;
-  transform: translateX(10px);
+  transform: translateX(-10px);
   transition: opacity .25s ease, transform .4s var(--abre);
   font-weight: 600;
 }
-.pestana b { min-width: 20px; text-align: center; }
+.pestana b { min-width: 14px; text-align: center; }
 /* al abrir: una breve espera evita que se abra al pasar de largo con el mouse,
    luego la pestaña se desliza despacio y el texto aparece al final */
 .pestana:hover, .pestana:focus-visible {
-  width: 200px;
-  transform: translateX(-2px);
-  box-shadow: -6px 6px 18px rgba(22, 40, 92, .22);
+  width: 210px;
+  transform: translateX(2px);
+  box-shadow: 6px 6px 18px rgba(22, 40, 92, .22);
   transition: width .75s var(--abre) .14s, box-shadow .6s ease .14s, transform .75s var(--abre) .14s;
 }
 .pestana:hover span, .pestana:focus-visible span {
@@ -204,8 +209,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   transform: none;
   transition: opacity .6s ease .45s, transform .8s var(--abre) .4s;
 }
-.pestana.activa { width: 56px; box-shadow: -3px 3px 14px rgba(22, 40, 92, .3), inset 3px 0 0 rgba(255, 255, 255, .7); }
-.pestana.activa:hover { width: 200px; }
+.pestana.activa { width: 54px; box-shadow: 3px 3px 14px rgba(22, 40, 92, .3), inset -3px 0 0 rgba(255, 255, 255, .7); }
+.pestana.activa:hover { width: 210px; }
 
 /* ---------- Barra inferior ---------- */
 

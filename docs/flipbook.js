@@ -599,6 +599,7 @@
     let activa = -1;
     secciones.forEach((s, i) => { if (s.pagina <= ref) activa = i; });
     document.querySelectorAll(".pestana").forEach((b, i) => b.classList.toggle("activa", i === activa));
+    $("pestanas").hidden = doble && !v.der; // en la contraportada no hay borde derecho
     document.querySelectorAll(".mini").forEach((b) => {
       const n = +b.dataset.n;
       b.classList.toggle("actual", n === v.izq || n === v.der);
@@ -607,17 +608,19 @@
 
   function crearPestanas() {
     const nav = $("pestanas");
-    for (const s of secciones) {
+    libro.appendChild(nav); // viaja con el libro y se alinea con su borde derecho
+    secciones.forEach((s, i) => {
       const b = document.createElement("button");
       b.className = "pestana";
       b.style.setProperty("--c", s.color);
+      b.style.setProperty("--n", i + 1);
       b.innerHTML = `<b></b><span></span>`;
       b.querySelector("b").textContent = s.numero;
       b.querySelector("span").textContent = s.nombre;
       b.setAttribute("aria-label", `Sección ${s.numero}: ${s.nombre}`);
       b.addEventListener("click", () => irA(s.pagina));
       nav.appendChild(b);
-    }
+    });
   }
 
   function crearMinis() {
