@@ -3,78 +3,72 @@
   "secciones": [
     {
       "numero": "1",
-      "nombre": "Computadora de vuelo",
-      "color": "#1F5FD0",
+      "nombre": "Estructura",
+      "color": "#EE7B1E",
       "pagina": 7
     },
     {
       "numero": "2",
-      "nombre": "Estructura",
-      "color": "#EE7B1E",
-      "pagina": 9
+      "nombre": "Energía",
+      "color": "#249B47",
+      "pagina": 12
     },
     {
       "numero": "3",
-      "nombre": "Energía",
-      "color": "#249B47",
-      "pagina": 14
+      "nombre": "Módulo de misión",
+      "color": "#D7263D",
+      "pagina": 15
     },
     {
       "numero": "4",
-      "nombre": "Módulo de misión",
-      "color": "#D7263D",
+      "nombre": "Intercambiable 1: luz",
+      "color": "#7A4FD3",
       "pagina": 17
     },
     {
       "numero": "5",
-      "nombre": "Intercambiable 1: luz",
-      "color": "#7A4FD3",
-      "pagina": 19
+      "nombre": "Intercambiable 2: CO₂",
+      "color": "#E0A100",
+      "pagina": 22
     },
     {
       "numero": "6",
-      "nombre": "Intercambiable 2: CO₂",
-      "color": "#E0A100",
-      "pagina": 24
+      "nombre": "Computadora de vuelo",
+      "color": "#1F5FD0",
+      "pagina": 27
     },
     {
       "numero": "7",
-      "nombre": "Computadora en el satélite",
-      "color": "#1F5FD0",
-      "pagina": 29
-    },
-    {
-      "numero": "8",
       "nombre": "Paracaídas",
       "color": "#D6398F",
       "pagina": 31
     },
     {
-      "numero": "9",
+      "numero": "8",
       "nombre": "Cables",
       "color": "#5B6B80",
       "pagina": 37
     },
     {
-      "numero": "10",
+      "numero": "9",
       "nombre": "Tapa y compuerta",
       "color": "#0F9C93",
       "pagina": 39
     },
     {
-      "numero": "11",
+      "numero": "10",
       "nombre": "Servo",
       "color": "#A0522D",
       "pagina": 42
     },
     {
-      "numero": "12",
+      "numero": "11",
       "nombre": "Antena y tubo",
       "color": "#0F9C93",
       "pagina": 46
     },
     {
-      "numero": "13",
+      "numero": "12",
       "nombre": "Final",
       "color": "#203A7A",
       "pagina": 49
