@@ -152,7 +152,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---------- Pestañas de sección ----------
    Salen del borde derecho del libro, a la misma altura que las pestañas impresas
-   en el PDF (empiezan a 1.2 in del borde de arriba y se repiten cada .63 in, en una
+   en el PDF (empiezan a 1.2 in del borde de arriba y se repiten cada .5 in, en una
    hoja de 8.5 in de alto), así que se leen como la continuación de esas pestañas. */
 
 .pestanas {
@@ -168,8 +168,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   --abre: cubic-bezier(.22, 1, .36, 1);
   position: absolute;
   left: -2px;
-  top: calc(var(--alto, 745px) * (1.2 + (var(--n) - 1) * .63) / 8.5);
-  height: calc(var(--alto, 745px) * .56 / 8.5);
+  top: calc(var(--alto, 745px) * (1.2 + (var(--n) - 1) * .5) / 8.5);
+  height: calc(var(--alto, 745px) * .44 / 8.5);
   width: 38px;
   display: flex;
   align-items: center;
